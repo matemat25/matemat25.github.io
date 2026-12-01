@@ -3,196 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warlands SMP | 1.21.11</title>
-    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+    <title>StreamLine - Tartalomgyártó Közösség</title>
+    <!-- Betűtípus importálása -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
+        /* Alap stílusok */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            margin: 0;
-            font-family: 'Arial', sans-serif;
-            background: radial-gradient(circle, #2e1a47 0%, #0f0f0f 100%);
-            color: #fff;
-            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0f0f;
+            color: #ffffff;
+            line-height: 1.6;
         }
 
-        header {
-            background-color: rgba(0,0,0,0.6);
-            padding: 3rem;
-            text-align: center;
-            font-family: 'MedievalSharp', cursive;
-            font-size: 3.5rem;
-            letter-spacing: 5px;
-            color: #d19fff;
-            text-shadow: 0 0 20px #9b59b6, 3px 3px #000;
-            border-bottom: 2px solid #ffe600;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
+        /* Navigáció */
         nav {
-            text-align: center;
-            margin: 0;
-            padding: 1rem;
-            background: rgba(0,0,0,0.8);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav a {
-            color: #f0f0f0;
-            margin: 0 1.5rem;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #ffe600;
-            text-shadow: 0 0 10px #ffe600;
-        }
-
-        section {
-            max-width: 1100px;
-            margin: 3rem auto;
-            padding: 2rem;
-            background-color: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            border: 1px solid rgba(209, 159, 255, 0.2);
-            backdrop-filter: blur(5px);
-        }
-
-        h2 {
-            color: #ffe600;
-            text-align: center;
-            font-size: 2.5rem;
-            font-family: 'MedievalSharp', cursive;
-            margin-bottom: 1.5rem;
-        }
-
-        .features {
+            padding: 20px 0;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a2a;
         }
 
-        .card {
-            background: rgba(0,0,0,0.5);
-            border: 2px solid #4a2d7a;
-            border-radius: 15px;
-            padding: 2rem;
-            width: 280px;
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff0000, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d4d;
+        }
+
+        /* Hero szekció */
+        .hero {
             text-align: center;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 80px 0 60px;
         }
 
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #ffe600;
-            box-shadow: 0 0 30px rgba(255, 230, 0, 0.2);
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffffff, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .card h3 {
-            font-size: 1.6rem;
-            color: #d19fff;
-            margin-bottom: 1rem;
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 30px;
         }
 
-        .highlight {
-            color: #ffe600;
-            font-weight: bold;
-        }
-
-        .warn {
-            color: #cc0202;
-            font-weight: bold;
-        }
-
-
-        .ip-box {
-            background: #ffe600;
-            color: #000;
-            padding: 1rem;
-            border-radius: 10px;
-            font-weight: bold;
+        .cta-button {
             display: inline-block;
-            margin-top: 1rem;
-            cursor: pointer;
-            transition: 0.3s;
+            background: #ff0000;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
         }
 
-        .ip-box:hover {
-            background: #fff;
-            transform: scale(1.1);
+        .cta-button:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
         }
 
+        /* Rólunk szekció */
+        .about {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ff4d4d;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        /* Statisztikák */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ff4d4d;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Videók szekció */
+        .videos {
+            padding: 60px 0;
+        }
+
+        .videos h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #ff4d4d;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .video-thumbnail::after {
+            content: '▶';
+            font-size: 3rem;
+            color: #ff4d4d;
+            opacity: 0.7;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .video-info p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Lábléc */
         footer {
             text-align: center;
-            padding: 2rem;
-            background-color: rgba(0,0,0,0.9);
-            font-size: 1rem;
-            border-top: 1px solid #4a2d7a;
-            color: #888;
+            padding: 40px 0;
+            border-top: 1px solid #2a2a2a;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ff4d4d;
+            text-decoration: none;
+        }
+
+        /* Reszponzív */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .stats {
+                gap: 30px;
+            }
+            .stat-number {
+                font-size: 2.2rem;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="container">
+        <!-- Navigáció -->
+        <nav>
+            <div class="logo">StreamLine</div>
+            <div class="nav-links">
+                <a href="#about">Rólunk</a>
+                <a href="#videos">Videók</a>
+                <a href="#join">Csatlakozás</a>
+            </div>
+        </nav>
 
-<header>
-    WARLANDS SMP
-</header>
+        <!-- Hero szekció -->
+        <section class="hero">
+            <h1>StreamLine</h1>
+            <p class="tagline">Tartalomgyártó közösség – egy helyen a legjobb streamek</p>
+            <a href="https://www.youtube.com/@StreamLine-u6y" target="_blank" class="cta-button">Iratkozz fel a YouTube-on</a>
+        </section>
 
-<nav>
-    <a href="#info">A Világról</a>
-    <a href="#events">Kihívások</a>
-    <a href="#media">Partnereink</a>
-    <a href="#rules">Szabályzat</a>
-</nav>
+        <!-- Rólunk -->
+        <section class="about" id="about">
+            <h2>Rólunk</h2>
+            <p>
+                A StreamLine egy feltörekvő tartalomgyártó közösség, ahol a kreativitás és a szórakoztatás találkozik. 
+                Célunk, hogy minőségi videókkal és streameléssel szórakoztassuk a közönségünket. 
+                Csatlakozz hozzánk, és légy részese a közösségnek!
+            </p>
+        </section>
 
-<section id="info">
-    <h2>Üdvözlünk a Háború és Mágia földjén!</h2>
-    <p style="text-align: center; font-size: 1.2rem; line-height: 1.6;">
-        A <b>Warlands SMP</b> nem egy átlagos túlélő szerver. Itt a 1.21.11-es verzió minden veszélye és 
-        mágikus lehetősége vár rád. Készülj fel a harcra, építs szövetségeket és hódítsd meg a dimenziókat!
-    </p>
-    <div style="text-align: center;">
-        <div class="ip-box">IP: Hamarosan..</div>
+        <!-- Statisztikák -->
+        <section class="stats">
+            <div class="stat-item">
+                <div class="stat-number">34</div>
+                <div class="stat-label">Feliratkozó</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Videó</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Lehetőség</div>
+            </div>
+        </section>
+
+        <!-- Videók -->
+        <section class="videos" id="videos">
+            <h2>Legújabb Videók</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info">
+                        <h3>Hamarosan...</h3>
+                        <p>Az első videó hamarosan érkezik!</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info">
+                        <h3>Hamarosan...</h3>
+                        <p>Iratkozz fel, hogy ne maradj le!</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info">
+                        <h3>Hamarosan...</h3>
+                        <p>Legyél az első, aki láthatja!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Csatlakozás -->
+        <section class="about" id="join" style="padding-top: 20px;">
+            <h2>Csatlakozz a közösséghez</h2>
+            <p>Ha tetszik, amit csinálunk, iratkozz fel a csatornánkra, és kövess minket!</p>
+            <a href="https://www.youtube.com/@StreamLine-u6y" target="_blank" class="cta-button" style="margin-top: 20px;">Feliratkozás</a>
+        </section>
+
+        <!-- Lábléc -->
+        <footer>
+            <p>© 2025 StreamLine. Minden jog fenntartva. | <a href="https://www.youtube.com/@StreamLine-u6y" target="_blank">YouTube csatorna</a></p>
+        </footer>
     </div>
-</section>
 
-<section id="events" style="background: rgba(155, 89, 182, 0.1);">
-    <h2>Egyedi Játékélmény</h2>
-    <div class="features">
-        <div class="card">
-            <h3>Vérhold Éjszakák</h3>
-            <p>Amikor felkel a hold, a Warlands szörnyei megerősödnek. Csak a legbátrabbak maradnak életben reggelig. <br><span class="warn">Work in Progress</span></p>
-        </div>
-        <div class="card" style="border-color: #ffe600;">
-            <h3>Dimenzió Kapu</h3>
-            <p>Használd a spawn mágikus 3x3-as platformját, hogy eljuss az <span class="highlight">Abyss</span>-be, ahol ultra erős bossok várnak. <br><span class="warn">Work in Progress</span></p>
-        </div>
-        <div class="card">
-            <h3>Staff & Közösség</h3>
-            <p>Profi vezetőség, moderált chat és folyamatos fejlesztések biztosítják a minőségi játékidőt.</p>
-        </div>
-    </div>
-</section>
-
-<section id="media">
-    <h2>Szerződött Tartalomgyártók</h2>
-    <p style="text-align: center;">Akik a <b>Warlands</b> hírnevét öregbítik:</p>
-    <div class="features">
-        <div class="card" style="width: 200px; padding: 1rem; border-style: dashed;">
-            <h3>Helyfoglaló</h3>
-            <p>Hamarosan itt láthatod partnereinket!</p>
-        </div>
-    </div>
-</section>
-
-<footer>
-    &copy; 2026 Warlands SMP | Verzió: 1.21.11 <br>
-    <small>A szerver független, nem áll kapcsolatban a Mojang AB-vel.</small>
-</footer>
-
+    <!-- Egyszerű JavaScript a sima görgetéshez -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
